@@ -1,7 +1,8 @@
 extends Node
 
-# Delta Time
-var dtime = 60
+# Global Variables
+var dtime : float = 60
+var money : int = 0
 
 # Player
 var player : CharacterBody3D
@@ -14,7 +15,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	# Get dtime
-	dtime = delta * 60.0
+	dtime = delta * 60
 	
 	# Pause if needed
 	if pause_menu:
@@ -25,3 +26,12 @@ func _process(delta: float) -> void:
 	# Debug quit
 	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()
+
+# Global functions
+func mean(nums : Array, weight : Array):
+	var total : float = 0
+	var total_weight : float = 0
+	for i in nums.size():
+		total += nums[i] * weight[i]
+		total_weight += weight[i]
+	return (total / total_weight)

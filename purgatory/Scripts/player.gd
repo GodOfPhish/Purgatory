@@ -5,12 +5,13 @@ extends CharacterBody3D
 @onready var ray = $Camera/RayCast
 
 # Movement stuff
-var spd : float = 8.0
+var dir : Vector3
+var spd : float = 8
 var jump_velocity : float = 4
 var grav : float = 0.15
 
 # Interaction stuff
-var target = null
+var target
 
 func _ready() -> void:
 	Global.player = self
@@ -25,12 +26,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		cam.rotation_degrees.x = clamp(cam.rotation_degrees.x, -90, 90)
 
 func _physics_process(_delta) -> void:
-	# Get possible interaction object
-	if ray.is_colliding():
-		target = ray.get_collider()
-	else:
-		target = null
-	
 	# Find if colliding with the floor
 	if is_on_floor():
 		# Find if the jump button is pressed
@@ -41,12 +36,34 @@ func _physics_process(_delta) -> void:
 		# If not on the floor, subtract gravity
 		velocity.y -= grav
 	
+	# Get possible interaction object
+	if ray.is_colliding():
+		target = ray.get_collider()
+		if target is Area3D:
+			# Check if the player is pressing left click
+			if Input.is_action_just_pressed("left_click"):
+				# Check if the player is parrying
+				if target.get_collision_layer_value(5):
+					# If so, parry the bullet
+					var par = target.get_parent()
+					# Check if parried first
+					if !par.parried:
+						par.just_parried = true
+			# Check if the player is pressing right click
+			if Input.is_action_just_pressed("right_click"):
+				# Check if the player is deflecting
+				if target.get_collision_layer_value(5) or target.get_collision_layer_value(6):
+					# If so, deflect the bullet
+					var par = target.get_parent()
+					par.queue_free()
+	
 	# Find direction
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction:
-		velocity.x = direction.x * spd * Global.dtime
-		velocity.z = direction.z * spd * Global.dtime
+	dir = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	# Shmoove if moving
+	if dir:
+		velocity.x = dir.x * spd * Global.dtime
+		velocity.z = dir.z * spd * Global.dtime
 	else:
 		velocity.x = move_toward(velocity.x, 0, spd)
 		velocity.z = move_toward(velocity.z, 0, spd)
