@@ -1,26 +1,53 @@
 [gd_scene format=3 uid="uid://de8qxmdr6wlm4"]
 
-[ext_resource type="Script" uid="uid://c6srhv0ygjmrh" path="res://Scenes/enemy_bullet.gd" id="1_tcvu8"]
+[ext_resource type="Script" uid="uid://c6srhv0ygjmrh" path="res://Scripts/enemy_bullet.gd" id="1_tcvu8"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_1abah"]
+radius = 0.15
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tcvu8"]
+height = 0.01
+radius = 0.35
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tcvu8"]
 albedo_color = Color(0.8943951, 0.33508518, 0, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_54jiv"]
 material = SubResource("StandardMaterial3D_tcvu8")
+radius = 0.15
+height = 0.3
 
-[node name="EnemyBullet" type="Area3D" unique_id=649848447]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
-collision_layer = 16
-collision_mask = 11
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_54jiv"]
+albedo_color = Color(0, 0.34691542, 0.7373076, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_b6yqb"]
+material = SubResource("StandardMaterial3D_54jiv")
+radius = 0.15
+height = 0.3
+
+[node name="EnemyBullet" type="Node3D" unique_id=1705514749]
 script = ExtResource("1_tcvu8")
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=2144286922]
+[node name="Hitbox" type="Area3D" parent="." unique_id=106388894]
+collision_layer = 16
+collision_mask = 3
+
+[node name="Collision" type="CollisionShape3D" parent="Hitbox" unique_id=1137182025]
 shape = SubResource("SphereShape3D_1abah")
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=618180804]
+[node name="Hurtbox" type="Area3D" parent="." unique_id=2104511319]
+collision_layer = 32
+
+[node name="Collision" type="CollisionShape3D" parent="Hurtbox" unique_id=259005116]
+transform = Transform3D(1.9106855e-15, 4.3711385e-08, 0.99999994, 1, -4.3711385e-08, 0, 4.371139e-08, 0.99999994, -4.3711385e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_tcvu8")
+
+[node name="MeshNonparried" type="MeshInstance3D" parent="." unique_id=868099840]
 mesh = SubResource("SphereMesh_54jiv")
 
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="MeshParried" type="MeshInstance3D" parent="." unique_id=1669321549]
+visible = false
+mesh = SubResource("SphereMesh_b6yqb")
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

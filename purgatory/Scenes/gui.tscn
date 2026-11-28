@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://df4lyejj6byvh"]
+[gd_scene format=3 uid="uid://df4lyejj6byvh"]
 
 [ext_resource type="Script" uid="uid://dqkd4p7vlcxwg" path="res://Scripts/pause_menu.gd" id="2_bm56d"]
 
-[node name="GUI" type="Control"]
+[node name="GUI" type="Control" unique_id=346080384]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,7 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Pause Menu" type="Control" parent="."]
+[node name="Pause Menu" type="Control" parent="." unique_id=1023999588]
 process_mode = 3
 layout_mode = 1
 anchors_preset = 15
@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_bm56d")
 
-[node name="Buttons" type="VBoxContainer" parent="Pause Menu"]
+[node name="Buttons" type="VBoxContainer" parent="Pause Menu" unique_id=1551613478]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -35,23 +35,23 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 4
 
-[node name="Resume" type="Button" parent="Pause Menu/Buttons"]
+[node name="Resume" type="Button" parent="Pause Menu/Buttons" unique_id=354709263]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Resume"
 
-[node name="Settings" type="Button" parent="Pause Menu/Buttons"]
+[node name="Settings" type="Button" parent="Pause Menu/Buttons" unique_id=1946706534]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Settings
 "
 
-[node name="Quit to Menu" type="Button" parent="Pause Menu/Buttons"]
+[node name="Quit to Menu" type="Button" parent="Pause Menu/Buttons" unique_id=124506584]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Quit to Menu"
 
-[node name="Quit to Desktop" type="Button" parent="Pause Menu/Buttons"]
+[node name="Quit to Desktop" type="Button" parent="Pause Menu/Buttons" unique_id=718545272]
 process_mode = 3
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
